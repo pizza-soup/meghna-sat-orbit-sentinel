@@ -1,5 +1,7 @@
 # Meghna-Sat 1 — Orbit Sentinel
 
+**Live demo:** [Open Orbit Sentinel](https://pizza-soup.github.io/meghna-sat-orbit-sentinel/)
+
 A responsive, five-section decision-support demonstrator for the Meghna-Sat 1 conjunction scenario.
 
 ## Pages
