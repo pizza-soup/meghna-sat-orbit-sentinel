@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meghna-Sat 1 orbital conjunction decision-support demonstrator.">
+  <meta name="theme-color" content="#10102d">
+  <title>Meghna-Sat 1 | Orbit Sentinel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="rail">
+    <a class="brand-mark" href="#" aria-label="Meghna-Sat home">M</a>
+    <nav aria-label="Main navigation">
+      <button class="nav-btn active" data-page="overview" aria-label="Mission overview" title="Mission overview">▦</button>
+      <button class="nav-btn" data-page="conjunction" aria-label="Conjunction monitor" title="Conjunction monitor">◎</button>
+      <button class="nav-btn" data-page="risk" aria-label="Risk assessment" title="Risk assessment">△</button>
+      <button class="nav-btn" data-page="decision" aria-label="Decision center" title="Decision center">✓</button>
+      <button class="nav-btn" data-page="simulator" aria-label="Scenario simulator" title="Scenario simulator">☷</button>
+    </nav>
+    <div class="rail-bottom"><span class="status-dot"></span><span>LIVE DEMO</span></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <div><div class="eyebrow">SPACETECH · ORBITAL SAFETY</div><h1>Meghna-Sat 1 <span>/ Orbit Sentinel</span></h1></div>
+      <div class="top-actions"><span class="connection"><i></i> SYSTEM ONLINE</span><span class="mode-pill">PREP AND WAIT</span></div>
+    </header>
+    <section class="page active" id="page-overview">
+      <div class="page-heading"><div><p class="eyebrow">MISSION CONTROL / 01</p><h2>Mission overview</h2><p class="muted">A clear view of the current conjunction and mission timeline.</p></div><span class="tag">CDM-2026-884</span></div>
+      <div class="hero-grid">
+        <article class="panel hero-copy"><div class="alert-kicker"><i></i> DEBRIS APPROACHING</div><div class="countdown">26 <small>hrs</small></div><p class="hero-sub">to closest approach</p><button class="primary-btn" data-go="decision">Review decision <span>↗</span></button><div class="hero-foot">Protected object <b>Meghna-Sat 1</b><span>·</span> Altitude <b>540 km</b></div></article>
+        <article class="panel orbit-panel"><div class="panel-label">ORBITAL VIEW <span>ILLUSTRATIVE</span></div><div class="orbit-art"><div class="earth"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="danger-zone"></div><div class="satellite">✦</div><div class="debris">◆</div><div class="orbit-label sat-label">Meghna-Sat 1<small>Protected satellite</small></div><div class="orbit-label debris-label">SL-16 debris<small>Fragment object</small></div></div><p class="art-note">Schematic orbital paths · not to scale</p></article>
+      </div>
+      <div class="metric-grid">
+        <article class="panel metric"><span>Collision probability</span><strong class="amber">8.5 × 10⁻⁴</strong><div class="meter"><i style="width:78%"></i></div></article>
+        <article class="panel metric"><span>Miss distance</span><strong>420 <small>m</small></strong><em>±650 m uncertainty</em></article>
+        <article class="panel metric"><span>Fuel remaining</span><strong class="green">18%</strong><div class="meter green-meter"><i style="width:18%"></i></div></article>
+      </div>
+      <article class="panel timeline"><div class="panel-label">MISSION TIMELINE <span>UPCOMING EVENTS</span></div><div class="timeline-track"><div class="event done"><i></i><b>Now</b><small>Current assessment</small></div><div class="event radar"><i></i><b>+5 h</b><small>Fresh radar update</small></div><div class="event upload"><i></i><b>+14 h</b><small>Upload deadline</small></div><div class="event pass"><i></i><b>+18 h</b><small>Mission pass</small></div><div class="event close"><i></i><b>+26 h</b><small>Closest approach</small></div></div></article>
+    </section>
+    <section class="page" id="page-conjunction">
+      <div class="page-heading"><div><p class="eyebrow">TRACKING / 02</p><h2>Conjunction monitor</h2><p class="muted">Review the close-approach geometry and object parameters.</p></div><span class="tag">TRACKING EVENT · CDM-2026-884</span></div>
+      <div class="two-col">
+        <article class="panel large-orbit"><div class="panel-label">ORBITAL CONJUNCTION VIEW <span>SCHEMATIC</span></div><div class="orbit-art tall"><div class="earth"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="danger-zone"></div><div class="satellite">✦</div><div class="debris">◆</div><div class="orbit-label sat-label">Meghna-Sat 1</div><div class="orbit-label debris-label">SL-16 fragment</div></div><p class="art-note">Illustrative paths, not to scale. No live tracking data connected.</p></article>
+        <article class="panel parameter-card"><div class="panel-label">OBJECT PARAMETERS</div><dl><dt>Protected satellite</dt><dd>Meghna-Sat 1</dd><dt>Intruder</dt><dd>SL-16 DEB</dd><dt>Object size</dt><dd>About 0.4 m</dd><dt>Altitude</dt><dd>540 km</dd><dt>Closest approach</dt><dd>In 26 hours</dd><dt>Miss distance</dt><dd>420 m</dd><dt>Uncertainty</dt><dd>±650 m</dd><dt>Alert identifier</dt><dd>CDM-2026-884</dd></dl></article>
+      </div>
+    </section>
+    <section class="page" id="page-risk">
+      <div class="page-heading"><div><p class="eyebrow">ANALYSIS / 03</p><h2>Risk assessment</h2><p class="muted">Understand the probability estimate and uncertainty margin.</p></div><span class="tag warning">ELEVATED RISK</span></div>
+      <div class="risk-grid">
+        <article class="panel risk-score"><div class="panel-label">COLLISION PROBABILITY</div><strong class="risk-number">8.5 × 10⁻⁴</strong><p>About 1 in 1,175, which is 8.5 times the illustrative planning threshold.</p><div class="risk-scale"><span></span><i></i></div><div class="scale-labels"><span>LOW</span><span>PLANNING THRESHOLD</span><span>HIGH</span></div><p class="tiny muted">Threshold shown for demonstration; confirm the operational threshold with mission policy.</p></article>
+        <article class="panel miss-card"><div class="panel-label">MISS DISTANCE VS UNCERTAINTY</div><div class="miss-diagram"><div class="uncertainty-circle"></div><div class="miss-line"></div><span class="point one"></span><span class="point two"></span><b>420 m</b><small>±650 m</small></div><p class="tiny muted">The estimated miss distance is within the stated uncertainty region.</p></article>
+      </div>
+      <div class="metric-grid lower-metrics"><article class="panel metric"><span>Next radar update</span><strong class="cyan">+5 h</strong><em>May reduce uncertainty</em></article><article class="panel metric"><span>Upload deadline</span><strong class="amber">+14 h</strong><em>Last chance to send a burn</em></article><article class="panel metric"><span>Fuel remaining</span><strong class="green">18%</strong><em>Limited maneuver margin</em></article><article class="panel metric"><span>Closest approach</span><strong>+26 h</strong><em>Debris passes Meghna-Sat 1</em></article></div>
+    </section>
+    <section class="page" id="page-decision">
+      <div class="page-heading"><div><p class="eyebrow">OPERATIONS / 04</p><h2>Decision center</h2><p class="muted">Compare the current recommendation with mission constraints.</p></div><span class="tag warning">REVIEW REQUIRED</span></div>
+      <article class="panel recommendation"><div><span class="eyebrow amber">INITIAL RECOMMENDATION</span><h3>Prep and wait for fresh radar</h3><p>New data is expected in 5 hours, leaving 9 hours before the upload deadline.</p><span class="tiny muted">Demonstration only · not an operational command</span></div><div class="mini-satellite">✦</div></article>
+      <div class="two-col decision-cols">
+        <article class="panel"><div class="panel-label">DECISION TIMELINE</div><ol class="decision-list"><li><i></i><b>Now: prepare</b><small>Review the alert and draft burn options.</small></li><li><i></i><b>+5 h: fresh radar</b><small>Recheck miss distance and probability.</small></li><li><i></i><b>+14 h: upload deadline</b><small>Decide and send commands before this time.</small></li><li><i></i><b>+18 h: mission pass</b><small>Flood mapping over southern Bangladesh.</small></li><li><i></i><b>+26 h: closest approach</b><small>Debris passes Meghna-Sat 1.</small></li></ol></article>
+        <article class="panel"><div class="panel-label">WHY WAIT?</div><p class="body-copy">The current probability estimate is elevated, but a burn has a cost: it consumes limited fuel and may affect mission operations. Better radar data may show that a maneuver is unnecessary.</p><div class="checklist"><label><input type="checkbox"> Prepare avoidance burn options</label><label><input type="checkbox"> Review the new radar solution</label><label><input type="checkbox"> Recalculate collision probability</label><label><input type="checkbox"> Reassess fuel and mission impact</label><label><input type="checkbox"> Decide before the +14 h deadline</label></div></article>
+      </div>
+    </section>
+    <section class="page" id="page-simulator">
+      <div class="page-heading"><div><p class="eyebrow">WHAT-IF ANALYSIS / 05</p><h2>Scenario simulator</h2><p class="muted">Explore how changing the inputs affects the simplified recommendation.</p></div><span class="tag">ILLUSTRATIVE MODEL</span></div>
+      <div class="sim-grid">
+        <article class="panel sim-inputs"><div class="panel-label">SCENARIO INPUTS</div>
+          <label class="slider-row"><span>Collision probability <b id="probValue">8.5 × 10⁻⁴</b></span><input id="prob" type="range" min="0" max="100" value="78"></label>
+          <label class="slider-row"><span>Predicted miss distance <b id="missValue">420 m</b></span><input id="miss" type="range" min="50" max="2000" step="10" value="420"></label>
+          <label class="slider-row"><span>Position uncertainty <b id="uncValue">±650 m</b></span><input id="unc" type="range" min="50" max="1500" step="10" value="650"></label>
+          <label class="slider-row"><span>Remaining fuel <b id="fuelValue">18%</b></span><input id="fuel" type="range" min="0" max="100" value="18"></label>
+          <button class="secondary-btn" id="reset">↺ Reset common case</button>
+        </article>
+        <article class="panel sim-result"><div class="panel-label">SIMULATED DECISION</div><span class="tag warning" id="riskTag">ELEVATED</span><h3 id="decisionTitle">Prep and wait for fresh radar</h3><p id="decisionText">Probability is above the illustrative planning threshold. Reassess with fresh radar before the upload deadline.</p><div class="sim-graphic"><div class="uncertainty-circle"></div><div class="miss-line"></div><span class="point one"></span><span class="point two"></span></div><p class="tiny muted" id="marginText">Miss distance is within the uncertainty margin.</p></article>
+      </div>
+      <div class="risk-legend"><div><i class="low"></i><b>Low</b><small>Monitor only</small></div><div class="selected"><i class="elevated"></i><b>Elevated</b><small>Prep and wait for fresh radar</small></div><div><i class="critical"></i><b>Critical</b><small>Immediate review by mission team</small></div></div>
+      <p class="disclaimer">This simulator is a simplified educational demonstrator. It does not calculate orbital mechanics, generate maneuver commands, or replace validated conjunction assessment software or mission authority.</p>
+    </section>
+    <footer>MEGHNA-SAT 1 · ORBIT SENTINEL <span>Decision-support prototype · Not for operational use</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
