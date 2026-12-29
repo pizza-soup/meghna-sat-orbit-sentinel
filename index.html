@@ -78,7 +78,7 @@
           <p class="tiny muted"><label><input type="checkbox" id="fresh"> Fresh radar received (values above are the new ones)</label></p>
           <button class="secondary-btn" id="reset">↺ Reset common case</button>
         </article>
-        <article class="panel sim-result"><div class="panel-label">SIMULATED DECISION</div><span class="tag warning" id="riskTag">ELEVATED</span><h3 id="decisionTitle">Prep and wait for fresh radar</h3><p id="decisionText">Probability is above the illustrative planning threshold. Reassess with fresh radar before the upload deadline.</p><div class="sim-graphic"><div class="uncertainty-circle"></div><div class="miss-line"></div><span class="point one"></span><span class="point two"></span></div><p class="tiny muted" id="marginText">Miss distance is within the uncertainty margin.</p></article>
+        <article class="panel sim-result"><div class="panel-label">SIMULATED DECISION</div><span class="tag warning" id="riskTag" style="display:inline-block;margin-top:14px">ELEVATED</span><h3 id="decisionTitle">Prep and wait for fresh radar</h3><p id="decisionText">Probability is above the illustrative planning threshold. Reassess with fresh radar before the upload deadline.</p><div id="pass"></div><p class="tiny muted" id="marginText">Miss distance is within the uncertainty margin.</p></article>
       </div>
       <div class="risk-legend"><div><i class="low"></i><b>Low</b><small>Monitor only</small></div><div class="selected"><i class="elevated"></i><b>Elevated</b><small>Prep and wait for fresh radar</small></div><div><i class="critical"></i><b>Critical</b><small>Immediate avoidance burn</small></div></div>
       <p class="disclaimer">This simulator is a simplified educational demonstrator. It does not calculate orbital mechanics, generate maneuver commands, or replace validated conjunction assessment software or mission authority.</p>
@@ -88,5 +88,6 @@
 </div>
 <script src="logic.js"></script>
 <script src="app.js"></script>
+<script src="anim.js"></script>
 </body>
 </html>
