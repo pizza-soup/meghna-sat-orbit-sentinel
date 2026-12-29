@@ -7,11 +7,15 @@
     <line id="gap" x1="0" y1="0" stroke="#c2c5e1" stroke-width="2"/>
     <defs><linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#1b2470"/></linearGradient>
     <radialGradient id="lens" cx=".35" cy=".35"><stop offset="0" stop-color="#bff6ff"/><stop offset="1" stop-color="#0b3f66"/></radialGradient></defs>
-    <g id="sat"><path d="M-30 2 L30 -5" stroke="#aab3d6" stroke-width="2"/><g transform="translate(-27,0)"><path d="M-12 -6 L10 -10 L12 5 L-10 9Z" fill="url(#pv)" stroke="#9db4ff" stroke-width=".8"/><path d="M-4.7 -7.3 L-2.7 7.7 M2.7 -8.7 L4.7 6.3 M-11 1.5 L11 -2.5" stroke="#9db4ff" stroke-width=".5" fill="none"/><path d="M-10 9 L12 5 L12 7 L-10 11Z" fill="#17205c"/></g><g transform="translate(27,0)"><path d="M-12 -6 L10 -10 L12 5 L-10 9Z" fill="url(#pv)" stroke="#9db4ff" stroke-width=".8"/><path d="M-4.7 -7.3 L-2.7 7.7 M2.7 -8.7 L4.7 6.3 M-11 1.5 L11 -2.5" stroke="#9db4ff" stroke-width=".5" fill="none"/><path d="M-10 9 L12 5 L12 7 L-10 11Z" fill="#17205c"/></g>
-    <path d="M-9 -8 L5 -11 L5 9 L-9 12Z" fill="#dfe4ff"/><path d="M5 -11 L11 -7 L11 12 L5 9Z" fill="#7f88b8"/><path d="M-9 -8 L-3 -5 L11 -7 L5 -11Z" fill="#f7f9ff"/>
-    <path d="M-9 -8 L-3 -5 L-3 15 L-9 12Z" fill="#b4bbe0"/><path d="M-3 -5 L11 -7 L11 12 L-3 15Z" fill="#cfd5f7"/><circle cx="4" cy="5" r="4.5" fill="url(#lens)" stroke="#525a8c"/>
-    <path d="M1 -9 V-17" stroke="#aab3d6"/><ellipse cx="1" cy="-18" rx="6" ry="2.6" fill="#eef1ff" stroke="#7f88b8"/></g>
-    <text y="28" text-anchor="middle" font-size="10" fill="#3ee0f5">Meghna-Sat 1</text>
+    <g id="sat">
+    <g transform="matrix(1 .5 0 1 0 0)"><path d="M-18 0 H18" stroke="#aab3d6" stroke-width="2.5"/><rect x="-45" y="-11" width="28" height="22" fill="url(#pv)" stroke="#c9d6ff" stroke-width="1"/><path d="M-38 -11 V11 M-31 -11 V11 M-24 -11 V11 M-45 0 H-17" stroke="#8fd8e8" stroke-width=".5" fill="none"/><rect x="17" y="-11" width="28" height="22" fill="url(#pv)" stroke="#c9d6ff" stroke-width="1"/><path d="M24 -11 V11 M31 -11 V11 M38 -11 V11 M17 0 H45" stroke="#8fd8e8" stroke-width=".5" fill="none"/></g>
+    <path d="M6 1 L18 7" stroke="#d99a1e" stroke-width="13" stroke-linecap="round"/><path d="M6 -2.5 L18 3.5" stroke="#ffd766" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-16 -7 L-4 -1 V13 L-16 7Z" fill="#e8ebfa"/><path d="M-4 -1 L8 -7 V7 L-4 13Z" fill="#9aa2c8"/><path d="M-16 -7 L-4 -13 L8 -7 L-4 -1Z" fill="#fff"/>
+    <path d="M-12 -7 L-4 -11 L4 -7 L-4 -3Z" fill="#232849"/>
+    <path d="M11 1 L14 -12 M-9 10 L-13 18" stroke="#c9cfee" stroke-width="1.5"/>
+    <ellipse cx="15" cy="-15" rx="8.5" ry="5" transform="rotate(-28 15 -15)" fill="#f4f6ff" stroke="#8b93bd"/><circle cx="16" cy="-17" r="1.5" fill="#525a8c"/>
+    <ellipse cx="-14" cy="20" rx="10" ry="4" fill="#e8ebfa" stroke="#8b93bd"/><ellipse cx="-14" cy="19" rx="4" ry="1.5" fill="#9aa2c8"/></g>
+    <text y="36" text-anchor="middle" font-size="10" fill="#3ee0f5">Meghna-Sat 1</text>
     <g id="deb"></g><text id="debName" text-anchor="middle" font-size="10" fill="#ff9aa6">SL-16 DEB</text></svg>
     <p style="text-align:center;font-size:11px;margin:4px 0;opacity:.7">The alert tracks one object of about 0.4 m. The extra pieces are illustrative.</p>
     <p id="sep" style="text-align:center;margin:8px 0" aria-live="off"></p>
@@ -21,8 +25,8 @@
   const set = (id, attrs) => { for (const k in attrs) $(id).setAttribute(k, attrs[k]); };
   let frame = 0;
 
-  // Seven pieces: [x, y, size]. The first, larger one stands for the tracked object.
-  const PIECES = [[0,0,8],[-13,-6,3.5],[12,-8,3],[14,6,4],[-11,9,3],[2,13,2.5],[-2,-13,2.5]];
+  // Seven pieces: [x, y, size], trailing unevenly behind the larger tracked object.
+  const PIECES = [[0,0,8],[-15,-4,4.5],[-28,1,3],[-37,-5,2.5],[-49,-2,3.2],[-61,5,2],[-74,2,1.8]];
   const NS = 'http://www.w3.org/2000/svg';
   const shards = PIECES.map(([px, py, r]) => {
     const g = document.createElementNS(NS, 'g');
