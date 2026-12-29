@@ -25,16 +25,43 @@
   const set = (id, attrs) => { for (const k in attrs) $(id).setAttribute(k, attrs[k]); };
   let frame = 0;
 
-  // Seven pieces: [x, y, size], trailing unevenly behind the larger tracked object.
-  const PIECES = [[0,0,8],[-15,-4,4.5],[-28,1,3],[-37,-5,2.5],[-49,-2,3.2],[-61,5,2],[-74,2,1.8]];
+  // Six small fragments from a broken satellite: panel, bus, antenna and strut pieces.
+  const PIECES = [
+    [-3, 0, 3.8], [-17, -5, 3.1], [-29, 3, 2.8],
+    [-40, -4, 3.2], [-51, 4, 2.6], [-62, -2, 2.4]
+  ];
   const NS = 'http://www.w3.org/2000/svg';
-  const shards = PIECES.map(([px, py, r]) => {
+  const shards = PIECES.map(([px, py, r], i) => {
     const g = document.createElementNS(NS, 'g');
-    const face = (points, fill) => { const p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', points.map(q => q.map(v => v * r).join(',')).join(' ')); p.setAttribute('fill', fill); g.appendChild(p); };
-    face([[-1,-.3],[-.1,-1],[.2,0]], '#ffc2c9');       // lit face
-    face([[-.1,-1],[1,-.2],[.2,0]], '#ff7d8e');
-    face([[1,-.2],[.4,.9],[.2,0]], '#c43d57');         // shaded faces
-    face([[.4,.9],[-.8,.6],[-1,-.3],[.2,0]], '#8f2743');
+    const add = (tag, attrs) => {
+      const node = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      g.appendChild(node); return node;
+    };
+    const poly = (points, fill, stroke = '#ffd0d5') => add('polygon', {
+      points: points.map(q => q.map(v => v * r).join(',')).join(' '),
+      fill, stroke, 'stroke-width': Math.max(0.12, r * 0.035), 'stroke-linejoin': 'round'
+    });
+    if (i === 0 || i === 2 || i === 5) {
+      // Torn blue solar-panel pieces with visible cell lines.
+      poly([[-1,-.55],[.55,-1],[1,.35],[-.35,1]], '#294d9b', '#9bd9f5');
+      add('path', { d: 'M '+(-.45*r)+' '+(-.45*r)+' L '+(.35*r)+' '+(.35*r)+' M '+(.15*r)+' '+(-.75*r)+' L '+(-.55*r)+' '+(.55*r), stroke: '#8bdcf5', 'stroke-width': Math.max(.35, r*.09), fill: 'none' });
+      poly([[-1,-.55],[-.35,1],[-.68,.72]], '#182e68', '#6c9cdb');
+    } else if (i === 1) {
+      // A broken corner of the satellite body.
+      poly([[-1,-.35],[-.2,-1],[1,-.25],[.25,1]], '#dce4f8', '#ffffff');
+      poly([[-1,-.35],[.25,1],[-.8,.7]], '#8995bd', '#cbd5f5');
+      poly([[-.2,-1],[1,-.25],[.35,-.5]], '#f5f6ff', '#ffffff');
+    } else if (i === 3) {
+      // Snapped antenna/dish assembly.
+      add('path', { d: 'M '+(-.8*r)+' '+(.8*r)+' L '+(.15*r)+' '+(-.25*r)+' L '+(.75*r)+' '+(-.75*r), stroke: '#d7def7', 'stroke-width': Math.max(.5, r*.16), fill: 'none' });
+      add('path', { d: 'M '+(-.25*r)+' '+(-.45*r)+' Q '+(.25*r)+' '+(-1.15*r)+' '+(.85*r)+' '+(-.55*r), stroke: '#9edff4', 'stroke-width': Math.max(.5, r*.14), fill: 'none' });
+      add('circle', { cx: .85*r, cy: -.55*r, r: .24*r, fill: '#eaf8ff', stroke: '#9edff4', 'stroke-width': .3 });
+    } else {
+      // Small jagged strut / equipment fragment.
+      poly([[-1,-.2],[-.25,-.8],[.15,-.25],[1,-.1],[.35,.85],[-.35,.45]], '#aeb8d6', '#eef2ff');
+      poly([[-.25,-.8],[.15,-.25],[1,-.1]], '#f4f6ff', '#ffffff');
+    }
     document.getElementById('deb').appendChild(g);
     return g;
   });
