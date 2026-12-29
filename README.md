@@ -45,4 +45,7 @@ Figma design link: https://www.figma.com/design/NUSYL2FMiqhvac33aDyisZ/Meghna-sa
 - Overview, Conjunction and Risk screens show the common case. The Simulator and Decision screens follow the entered values.
 
 ## AI and tool disclosure
-Claude (AI assistant by Anthropic) wrote the decision logic, tests and later updates to the app and README, under the team's direction. The interface design was prepared in Figma.
+- **ChatGPT (OpenAI):** helped write the first version of the dashboard.
+- **Claude (Anthropic):** wrote the decision logic, tests and later updates to the app and README, under the team's direction.
+- **Figma:** interface design.
+- **GitHub and GitHub Pages:** version history and live demo.
