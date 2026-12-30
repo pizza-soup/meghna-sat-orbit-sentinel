@@ -47,7 +47,7 @@
       <div class="page-heading"><div><p class="eyebrow">TRACKING / 02</p><h2>Conjunction monitor</h2><p class="muted">Review the close-approach geometry and object parameters.</p></div><span class="tag">TRACKING EVENT · CDM-2026-884</span></div>
       <div class="two-col">
         <article class="panel large-orbit"><div class="panel-label">ORBITAL CONJUNCTION VIEW <span>SCHEMATIC</span></div><img src="art.jpg" alt="Meghna-Sat 1 and the SL-16 fragment above Earth" style="display:block;width:100%;border-radius:12px;margin-top:12px"><p class="art-note">Illustrative paths, not to scale. No live tracking data connected.</p></article>
-        <article class="panel parameter-card"><div class="panel-label">OBJECT PARAMETERS</div><dl><dt>Protected satellite</dt><dd>Meghna-Sat 1</dd><dt>Intruder</dt><dd>SL-16 DEB</dd><dt>Object size</dt><dd>About 0.4 m</dd><dt>Altitude</dt><dd>540 km</dd><dt>Closest approach</dt><dd>In 26 hours</dd><dt>Miss distance</dt><dd>420 m</dd><dt>Uncertainty</dt><dd>±650 m</dd><dt>Alert identifier</dt><dd>CDM-2026-884</dd></dl></article>
+        <article class="panel parameter-card"><div class="panel-label">OBJECT PARAMETERS</div><dl><dt>Protected satellite</dt><dd>Meghna-Sat 1</dd><dt>Intruder</dt><dd id="objectName">SL-16 DEB</dd><dt>Object size</dt><dd>About 0.4 m</dd><dt>Altitude</dt><dd>540 km</dd><dt>Closest approach</dt><dd>In 26 hours</dd><dt>Miss distance</dt><dd>420 m</dd><dt>Uncertainty</dt><dd>±650 m</dd><dt>Alert identifier</dt><dd>CDM-2026-884</dd></dl></article>
       </div>
     </section>
     <section class="page" id="page-risk">
@@ -69,7 +69,7 @@
     <section class="page" id="page-simulator">
       <div class="page-heading"><div><p class="eyebrow">WHAT-IF ANALYSIS / 05</p><h2>Scenario simulator</h2><p class="muted">Explore how changing the inputs affects the simplified recommendation.</p></div><span class="tag">ILLUSTRATIVE MODEL</span></div>
       <article class="panel" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:16px">
-      <div style="flex:1;min-width:220px"><h3>Request radar data</h3><p class="tiny muted">Simulated ground radar. Objects and numbers are made up.</p>
+      <div style="flex:1;min-width:220px"><h3>Request radar data</h3><p class="tiny muted">Simulated ground radar. Scan numbers are made up.</p>
       <p id="radarData" aria-live="polite" style="margin:12px 0">No request sent yet.</p>
       <button type="button" class="secondary-btn" id="askRadar">Request new scan</button>
       <button type="button" class="secondary-btn" id="applyRadar" hidden>Use this data</button></div>
