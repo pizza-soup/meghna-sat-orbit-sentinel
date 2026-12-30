@@ -69,7 +69,7 @@
   const station = mesh(new T.ConeGeometry(0.05, 0.1, 12), 0x41e0a2); station.position.y = 1.02;
   world.add(beam, station);
 
-  let drag = null, t = 0, last = 0, seen = -10, running = true;
+  let drag = null;
   const el = renderer.domElement; el.style.touchAction = 'none'; el.style.cursor = 'grab';
   el.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointerup', () => drag = null);
@@ -80,35 +80,28 @@
     world.rotation.x = Math.max(-1, Math.min(1, world.rotation.x + (e.clientY - drag[1]) * 0.008));
     drag = [e.clientX, e.clientY];
   });
-  document.getElementById('radarPause').addEventListener('click', e => {
-    running = !running; e.target.textContent = running ? 'Pause' : 'Play';
-  });
-
-  function frame(now) {
+  function frame() {
     requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
     const w = box.clientWidth, h = box.clientHeight;
     if (!w) return; // page is hidden
     if (el.width !== Math.floor(w * renderer.getPixelRatio())) { renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-    if (running) t += dt;
+    const t = window.simTime || 0; // nothing moves unless the time changes
 
     const miss = Number(document.getElementById('miss').value), unc = Number(document.getElementById('unc').value);
-    const a = t * 0.45 - 1.2;
+    const a = (t - 26) * 0.7, b = (t - 26) * 0.52; // both reach the crossing at 26 h
     sat.position.copy(orbit(a, 1.4, 0.35)); sat.lookAt(world.localToWorld(new T.Vector3()));
-    target.position.copy(orbit(a, 1.4 + Math.min(miss / 3500, 0.3), -0.5));
+    target.position.copy(orbit(b, 1.4 + Math.min(miss / 3500, 0.3), -0.5));
     target.rotation.set(t, t * 1.3, 0);
     bubble.position.copy(target.position); bubble.scale.setScalar(Math.min(unc / 3500, 0.35));
-    others.forEach(d => d.m.position.copy(orbit(d.a + t * d.s, d.r, d.tilt)));
-    earth.rotation.y = t * 0.04;
+    others.forEach(d => d.m.position.copy(orbit(d.a + t * d.s * 1.5, d.r, d.tilt)));
+    earth.rotation.y = t * 0.26;
 
-    beam.rotation.y = t * 1.6;
     const az = p => Math.atan2(-p.z, p.x);
+    beam.rotation.y = az(target.position);
     const hit = p => Math.abs(Math.atan2(Math.sin(az(p) - beam.rotation.y), Math.cos(az(p) - beam.rotation.y))) < 0.15;
     others.forEach(d => d.m.material.color.setHex(hit(d.m.position) ? 0x41e0a2 : 0x777f99));
-    if (hit(target.position)) seen = t;
-    const lit = t - seen < 0.6;
-    target.material.emissive.setHex(lit ? 0xaa2233 : 0); target.scale.setScalar(lit ? 1.6 : 1);
-    const text = (lit ? (window.debrisName || 'SL-16 DEB') + ' detected' : 'Scanning') + ` · alert values: miss ${miss} m, uncertainty ±${unc} m`;
+    target.material.emissive.setHex(0xaa2233); target.scale.setScalar(1.6);
+    const text = `T+${t.toFixed(1)} h · tracking ${window.debrisName || 'SL-16 DEB'} · miss ${miss} m, uncertainty ±${unc} m`;
     if (status.textContent !== text) status.textContent = text;
     renderer.render(scene, camera);
   }

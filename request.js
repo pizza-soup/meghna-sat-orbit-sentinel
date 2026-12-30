@@ -11,7 +11,7 @@
   window.debrisName = NAME;
 
   ask.addEventListener('click', () => {
-    ask.disabled = true; apply.hidden = true; blip = null; out.textContent = 'Request sent. Radar is scanning…';
+    ask.disabled = true; apply.hidden = true; blip = null; window.useWindow(); window.refreshTime(); out.textContent = 'Request sent. Radar is scanning…';
     timer = setTimeout(() => {
       const miss = Math.round(between(50, 2000) / 10) * 10;
       const unc = Math.round(between(100, 800) / 10) * 10;
@@ -19,20 +19,20 @@
       data = blip = { name: NAME, miss, unc, pc, angle: between(0, 2 * Math.PI) };
       const shownPc = pc <= 1e-6 ? '1 in 1,000,000 or lower' : `${pc.toExponential(1)} (about 1 in ${Math.round(1 / pc).toLocaleString('en')})`;
       out.textContent = `${data.name}: miss ${miss} m, uncertainty ±${unc} m, collision probability ${shownPc}.`;
-      apply.hidden = false; ask.disabled = false;
+      apply.hidden = false;
     }, 2000);
   });
 
   apply.addEventListener('click', () => {
     const set = (id, value) => { el(id).value = value; el(id).dispatchEvent(new Event('input')); };
-    set('miss', data.miss); set('unc', data.unc); set('prob', Math.log10(data.pc)); set('radar', 0);
-    el('fresh').checked = true; el('fresh').dispatchEvent(new Event('input'));
+    set('miss', data.miss); set('unc', data.unc); set('prob', Math.log10(data.pc));
+    window.applyWindow(); window.refreshTime();
     apply.hidden = true; out.textContent += ' Applied to the simulator.';
   });
 
   el('reset').addEventListener('click', () => {
     clearTimeout(timer); data = null; blip = HOME; 
-    ask.disabled = false; apply.hidden = true; out.textContent = 'No request sent yet.';
+    apply.hidden = true; out.textContent = 'No request sent yet.';
   });
 
   function circle(x, y, r, color, fill) {
@@ -51,10 +51,12 @@
     }
     circle(100, 100, 4, '#3ee0f5', true); // Meghna-Sat 1
     if (!blip) return;
-    const d = 12 + blip.miss / 2000 * 75, x = 100 + Math.cos(blip.angle) * d, y = 100 + Math.sin(blip.angle) * d;
+    const x = 100 + ((window.simTime || 0) - 26) * 2.8, y = 100 - (10 + blip.miss / 2000 * 50);
     circle(x, y, blip.unc / 2000 * 75, 'rgba(255,102,122,.6)');
     circle(x, y, 5, '#ff667a', true);
     g.fillStyle = '#e8ebfa'; g.font = '11px sans-serif'; g.textAlign = 'center'; g.fillText(blip.name, 100, 190);
   }
+  window.addEventListener('simtime', () => { ask.disabled = !window.radarReady(); });
+  ask.disabled = true;
   requestAnimationFrame(draw);
 })();

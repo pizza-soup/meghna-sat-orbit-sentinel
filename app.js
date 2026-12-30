@@ -7,7 +7,7 @@ const el=id=>document.getElementById(id);
 function simulate(){
  const n=id=>Number(el(id).value), pc=Math.pow(10,n('prob'));
  const miss=n('miss'), unc=n('unc'), fuel=n('fuel'), radar=n('radar'), deadline=n('deadline');
- const a={...COMMON_CASE,pcBase:pc,pcExp:0,miss,uncertainty:unc,fuel,radar,deadline,fresh:el('fresh').checked};
+ const a={...COMMON_CASE,pcBase:pc,pcExp:0,miss,uncertainty:unc,fuel,radar,deadline,tca:26-Math.floor(window.simTime||0),passIn:18-Math.floor(window.simTime||0),fresh:el('fresh').checked};
  const d=decide(a);
  const color={monitor:'#41e0a2',wait:'#ffbd45',burn:'#ff667a'}[d.key];
  showDecision(a,d,color);
@@ -39,6 +39,6 @@ function showDecision(a,d,color){
  q('.body-copy').innerHTML=readAlert(a).map(r=>'<b>'+r.title+'.</b> '+r.text).join('<br><br>');
  if(shownChecks!==d.key){shownChecks=d.key;q('.checklist').innerHTML=CHECKS[d.key].map(c=>'<label><input type="checkbox"> '+c+'</label>').join('');}
  const events=[[0,'Now: prepare','Review the alert.'],[a.radar,'fresh radar','Recheck miss distance and probability.'],[a.deadline,'upload deadline','Send any burn commands before this time.'],[a.passIn,'mission pass','Flood mapping over southern Bangladesh.'],[a.tca,'closest approach','Debris passes Meghna-Sat 1.']];
- q('.decision-list').innerHTML=events.sort((x,y)=>x[0]-y[0]).map(([t,n,s])=>'<li><i></i><b>'+(t?'+'+t+' h: ':'')+n+'</b><small>'+s+'</small></li>').join('');
+ q('.decision-list').innerHTML=events.filter(x=>x[0]>=0).sort((x,y)=>x[0]-y[0]).map(([t,n,s])=>'<li><i></i><b>'+(t?'+'+t+' h: ':'')+n+'</b><small>'+s+'</small></li>').join('');
 }
 simulate();

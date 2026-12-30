@@ -92,9 +92,9 @@
       
     </section>
     <section class="page" id="page-radar">
-      <div class="page-heading"><div><p class="eyebrow">DETECTION / 06</p><h2>3D debris radar</h2><p class="muted">Drag to rotate. The sweep highlights debris it passes.</p></div><span class="tag">SIMULATION</span></div>
+      <div class="page-heading"><div><p class="eyebrow">DETECTION / 06</p><h2>3D debris radar</h2><p class="muted">Drag to rotate. Change the mission time to move the objects.</p></div><span class="tag">SIMULATION</span></div>
       <article class="panel"><div id="radar3d" style="height:min(65vh,560px);overflow:hidden;border-radius:12px"></div>
-      <p id="radarStatus" style="margin:12px 0"></p><button type="button" class="secondary-btn" id="radarPause">Pause</button>
+      <p id="radarStatus" style="margin:12px 0"></p>
       <p class="tiny muted">Illustrative and not to scale. No real radar is connected. Only SL-16 DEB comes from the alert; the grey pieces are made up.</p></article>
     </section>
     <footer>MEGHNA-SAT 1 · ORBIT SENTINEL <span>Decision-support prototype · Not for operational use</span></footer>
@@ -102,8 +102,10 @@
 </div>
 <script src="logic.js"></script>
 <script src="app.js"></script>
-<script src="anim.js"></script>
-<script src="clock.js"></script>
+<script src="timesim.js"></script>
+<script src="flight.js"></script>
+
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="radar.js"></script>
 <script src="request.js"></script>
