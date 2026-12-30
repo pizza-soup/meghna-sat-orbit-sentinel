@@ -59,5 +59,7 @@
   });
   ['miss', 'unc', 'fuel'].forEach(id => el(id).addEventListener('input', quick));
   el('reset').addEventListener('click', () => { used.clear(); applied = null; setTime(0); quick(); });
+  // Fuel comes from Mission overview. It does not change with time because no burn is simulated.
+  el('fuel').value = parseInt(el('overviewFuel').textContent, 10);
   quick(); setTime(0);
 })();

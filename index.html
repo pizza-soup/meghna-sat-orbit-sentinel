@@ -39,7 +39,7 @@
       <div class="metric-grid">
         <article class="panel metric"><span>Collision probability</span><strong class="amber">8.5 × 10⁻⁴</strong><div class="meter"><i style="width:78%"></i></div></article>
         <article class="panel metric"><span>Miss distance</span><strong>420 <small>m</small></strong><em>±650 m uncertainty</em></article>
-        <article class="panel metric"><span>Fuel remaining</span><strong class="green">18%</strong><div class="meter green-meter"><i style="width:18%"></i></div></article>
+        <article class="panel metric"><span>Fuel remaining</span><strong class="green" id="overviewFuel">18%</strong><div class="meter green-meter"><i style="width:18%"></i></div></article>
       </div>
       <article class="panel timeline"><div class="panel-label">MISSION TIMELINE <span>UPCOMING EVENTS</span></div><div class="timeline-track"><div class="event done"><i></i><b>Now</b><small>Current assessment</small></div><div class="event radar"><i></i><b>+5 h</b><small>Fresh radar update</small></div><div class="event upload"><i></i><b>+14 h</b><small>Upload deadline</small></div><div class="event pass"><i></i><b>+18 h</b><small>Mission pass</small></div><div class="event close"><i></i><b>+26 h</b><small>Closest approach</small></div></div></article>
     </section>
@@ -56,7 +56,7 @@
         <article class="panel risk-score"><div class="panel-label">COLLISION PROBABILITY</div><strong class="risk-number">8.5 × 10⁻⁴</strong><p>About 1 in 1,175, which is 8.5 times the illustrative planning threshold.</p><div class="risk-scale"><span></span><i></i></div><div class="scale-labels"><span>LOW</span><span>PLANNING THRESHOLD</span><span>HIGH</span></div><p class="tiny muted">Threshold shown for demonstration; confirm the operational threshold with mission policy.</p></article>
         <article class="panel miss-card"><div class="panel-label">MISS DISTANCE VS UNCERTAINTY</div><div class="miss-diagram"><div class="uncertainty-circle"></div><div class="miss-line"></div><span class="point one"></span><span class="point two"></span><b>420 m</b><small>±650 m</small></div><p class="tiny muted">The estimated miss distance is within the stated uncertainty region.</p></article>
       </div>
-      <div class="metric-grid lower-metrics"><article class="panel metric"><span>Next radar update</span><strong class="cyan">+5 h</strong><em>May reduce uncertainty</em></article><article class="panel metric"><span>Upload deadline</span><strong class="amber">+14 h</strong><em>Last chance to send a burn</em></article><article class="panel metric"><span>Fuel remaining</span><strong class="green">18%</strong><em>Limited maneuver margin</em></article><article class="panel metric"><span>Closest approach</span><strong>+26 h</strong><em>Debris passes Meghna-Sat 1</em></article></div>
+      <div class="metric-grid lower-metrics"><article class="panel metric"><span>Next radar update</span><strong class="cyan">+5 h</strong><em>May reduce uncertainty</em></article><article class="panel metric"><span>Upload deadline</span><strong class="amber">+14 h</strong><em>Last chance to send a burn</em></article><article class="panel metric"><span>Fuel remaining</span><strong class="green" id="overviewFuel">18%</strong><em>Limited maneuver margin</em></article><article class="panel metric"><span>Closest approach</span><strong>+26 h</strong><em>Debris passes Meghna-Sat 1</em></article></div>
     </section>
     <section class="page" id="page-decision">
       <div class="page-heading"><div><p class="eyebrow">OPERATIONS / 04</p><h2>Decision center</h2><p class="muted">Compare the current recommendation with mission constraints.</p></div><span class="tag warning">REVIEW REQUIRED</span></div>
@@ -79,9 +79,9 @@
           <label class="slider-row"><span>Collision probability <b id="probValue">8.5 × 10⁻⁴</b></span><input id="prob" type="range" min="-6" max="-2" step="any" value="-3.0706"></label>
           <label class="slider-row"><span>Predicted miss distance <b id="missValue">420 m</b></span><input id="miss" type="range" min="50" max="2000" step="10" value="420"></label>
           <label class="slider-row"><span>Position uncertainty <b id="uncValue">±650 m</b></span><input id="unc" type="range" min="50" max="1500" step="10" value="650"></label>
-          <label class="slider-row"><span>Remaining fuel <b id="fuelValue">18%</b></span><input id="fuel" type="range" min="0" max="100" value="18"></label>
-          <label class="slider-row"><span>Next radar update <b id="radarValue">5 h</b></span><input id="radar" type="range" min="0" max="24" value="5"></label>
-          <label class="slider-row"><span>Burn upload deadline <b id="deadlineValue">14 h</b></span><input id="deadline" type="range" min="0" max="24" value="14"></label>
+          <div class="slider-row"><span>Remaining fuel <b id="fuelValue">18%</b></span><input id="fuel" type="hidden" value="18"></div>
+          <div class="slider-row"><span>Next radar update <b id="radarValue">5 h</b></span><input id="radar" type="hidden" value="5"></div>
+          <div class="slider-row"><span>Burn upload deadline <b id="deadlineValue">14 h</b></span><input id="deadline" type="hidden" value="14"></div>
           <p class="tiny muted"><label><input type="checkbox" id="fresh"> Fresh radar received (values above are the new ones)</label></p>
           <button class="secondary-btn" id="reset">↺ Reset common case</button>
         </article>
