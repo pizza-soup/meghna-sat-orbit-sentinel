@@ -68,6 +68,12 @@
     </section>
     <section class="page" id="page-simulator">
       <div class="page-heading"><div><p class="eyebrow">WHAT-IF ANALYSIS / 05</p><h2>Scenario simulator</h2><p class="muted">Explore how changing the inputs affects the simplified recommendation.</p></div><span class="tag">ILLUSTRATIVE MODEL</span></div>
+      <article class="panel" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:16px">
+      <div style="flex:1;min-width:220px"><h3>Request radar data</h3><p class="tiny muted">Simulated ground radar. Objects and numbers are made up.</p>
+      <p id="radarData" aria-live="polite" style="margin:12px 0">No request sent yet.</p>
+      <button type="button" class="secondary-btn" id="askRadar">Request new scan</button>
+      <button type="button" class="secondary-btn" id="applyRadar" hidden>Use this data</button></div>
+      <canvas id="miniRadar" width="200" height="200" role="img" aria-label="Live radar sweep, simulated" style="max-width:100%;margin:auto"></canvas></article>
       <div class="sim-grid">
         <article class="panel sim-inputs"><div class="panel-label">SCENARIO INPUTS</div>
           <label class="slider-row"><span>Collision probability <b id="probValue">8.5 × 10⁻⁴</b></span><input id="prob" type="range" min="-6" max="-2" step="any" value="-3.0706"></label>
@@ -83,6 +89,7 @@
       </div>
       <div class="risk-legend"><div><i class="low"></i><b>Low</b><small>Monitor only</small></div><div class="selected"><i class="elevated"></i><b>Elevated</b><small>Prep and wait for fresh radar</small></div><div><i class="critical"></i><b>Critical</b><small>Immediate avoidance burn</small></div></div>
       <p class="disclaimer">This simulator is a simplified educational demonstrator. It does not calculate orbital mechanics, generate maneuver commands, or replace validated conjunction assessment software or mission authority.</p>
+      
     </section>
     <section class="page" id="page-radar">
       <div class="page-heading"><div><p class="eyebrow">DETECTION / 06</p><h2>3D debris radar</h2><p class="muted">Drag to rotate. The sweep highlights debris it passes.</p></div><span class="tag">SIMULATION</span></div>
@@ -99,5 +106,6 @@
 <script src="clock.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="radar.js"></script>
+<script src="request.js"></script>
 </body>
 </html>

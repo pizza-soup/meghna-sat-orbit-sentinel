@@ -108,7 +108,7 @@
     if (hit(target.position)) seen = t;
     const lit = t - seen < 0.6;
     target.material.emissive.setHex(lit ? 0xaa2233 : 0); target.scale.setScalar(lit ? 1.6 : 1);
-    const text = (lit ? 'SL-16 DEB detected' : 'Scanning') + ` · alert values: miss ${miss} m, uncertainty ±${unc} m`;
+    const text = (lit ? (window.debrisName || 'SL-16 DEB') + ' detected' : 'Scanning') + ` · alert values: miss ${miss} m, uncertainty ±${unc} m`;
     if (status.textContent !== text) status.textContent = text;
     renderer.render(scene, camera);
   }
