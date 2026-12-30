@@ -90,7 +90,7 @@
     const miss = Number(document.getElementById('miss').value), unc = Number(document.getElementById('unc').value);
     const a = (t - 26) * 0.7, b = (t - 26) * 0.52; // both reach the crossing at 26 h
     sat.position.copy(orbit(a, 1.4, 0.35)); sat.lookAt(world.localToWorld(new T.Vector3()));
-    target.position.copy(orbit(b, 1.4 + Math.min(miss / 3500, 0.3), -0.5));
+    target.position.copy(orbit(b, 1.4 + (miss <= 10 && Math.pow(10, Number(document.getElementById('prob').value)) >= PC_THRESHOLD ? 0 : 0.3 + miss / 8000), -0.5));
     target.rotation.set(t, t * 1.3, 0);
     bubble.position.copy(target.position); bubble.scale.setScalar(Math.min(unc / 3500, 0.35));
     others.forEach(d => d.m.position.copy(orbit(d.a + t * d.s * 1.5, d.r, d.tilt)));
